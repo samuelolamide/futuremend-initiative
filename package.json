@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Responsive website for FutureMend Initiative (React + Vite frontend, Express backend)",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,yellow \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "node --watch server/index.js",

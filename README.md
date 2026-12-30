@@ -106,15 +106,28 @@ To remove the `[TO BE CONFIRMED]` markers, provide:
 
 ## Deploying
 
-**Single Node server (Render / Railway / Fly.io)** — recommended because the API and frontend share one origin:
+### Vercel (live deployment)
+
+`vercel.json` builds the Vite frontend into `dist/` and routes `/api/*` to the Express app through the serverless function in `api/index.js`. The GitHub repository is connected for automatic deploys on push to `main`.
+
+To deploy your own copy:
+
+```bash
+npm i -g vercel
+vercel --prod
+```
+
+In the Vercel dashboard (Project → Settings → Environment Variables), set `CONTACT_EMAIL` and the `SMTP_*` variables to enable email delivery, plus `TURNSTILE_SECRET_KEY` and `VITE_TURNSTILE_SITE_KEY` if using Cloudflare Turnstile. `TRUST_PROXY=1` is set in `vercel.json`.
+
+> **Serverless caveat:** `express-rate-limit` uses in-memory state, which resets per serverless instance. Enable Turnstile (or a distributed store such as Upstash) for strong spam protection on Vercel. Without SMTP configuration, `POST /api/contact` returns `503` with a clear configuration message.
+
+### Single Node server (Render / Railway / Fly.io)
 
 1. Build command: `npm install && npm run build`
 2. Start command: `npm start`
 3. Set `PORT` (the host provides it) and all `.env` variables in the platform dashboard.
 4. Set `TRUST_PROXY=1` behind the platform's reverse proxy.
 5. Set `NODE_ENV=production` and configure `SMTP_*` + `CONTACT_EMAIL` so the contact form can deliver mail.
-
-**Static frontend + separate API** — deploy `dist/` to a static host and `server/` to a Node host, then set Vite's `/api` proxy target (or use an environment-configured API base URL) to the API origin and allow the frontend origin via CORS.
 
 ## Project layout
 
