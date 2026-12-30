@@ -1,114 +1,53 @@
 {
-  "note": "Official programme names, descriptions, dates and event details have not been supplied yet. The verified Instagram activity below comes from public post dates and Instagram's own image descriptions (captions are not publicly accessible without login).",
-  "initiatives": [
-    {
-      "id": "initiative-placeholder-1",
-      "title": "[TO BE CONFIRMED]",
-      "category": "Initiative",
-      "summary": "[TO BE CONFIRMED]",
-      "cadence": "[TO BE CONFIRMED]",
-      "image": "/images/post-2026-12-16.jpg",
-      "imageAlt": "Instagram image description: one or more people smiling, poster, card, magazine and text."
-    },
-    {
-      "id": "initiative-placeholder-2",
-      "title": "[TO BE CONFIRMED]",
-      "category": "Initiative",
-      "summary": "[TO BE CONFIRMED]",
-      "cadence": "[TO BE CONFIRMED]",
-      "image": "/images/post-2026-10-03-reel.jpg",
-      "imageAlt": "Instagram image description: one or more people and microphone."
-    },
-    {
-      "id": "initiative-placeholder-3",
-      "title": "[TO BE CONFIRMED]",
-      "category": "Initiative",
-      "summary": "[TO BE CONFIRMED]",
-      "cadence": "[TO BE CONFIRMED]",
-      "image": "/images/post-2026-11-01.jpg",
-      "imageAlt": "Instagram image description: cartoon of calendar, poster, outdoors and text."
-    }
-  ],
+  "note": "Update this file to add or edit programmes, events and milestones.",
+  "campaign": {
+    "name": "Minds Beyond Limits",
+    "label": "Flagship Campaign",
+    "summary": "Interactive outreaches that challenge limiting beliefs and the idea that \"education is a scam\", while encouraging integrity and purposeful choices.",
+    "image": "/images/event.png",
+    "imageAlt": "FutureMend Initiative outreach event photograph.",
+    "timeline": [
+      {
+        "date": "27 November 2025",
+        "title": "MBL 3.0",
+        "location": "CAC Primary School, Irarè, Oye-Ekiti"
+      },
+      {
+        "date": "27 February 2026",
+        "title": "MBL 4.0",
+        "location": "Muslim Nursery and Primary School SY8, Oye-Ekiti"
+      }
+    ]
+  },
   "events": [
     {
-      "id": "event-placeholder-1",
-      "title": "[TO BE CONFIRMED]",
-      "date": "[TO BE CONFIRMED]",
-      "location": "[TO BE CONFIRMED]",
-      "summary": "[TO BE CONFIRMED]",
-      "image": "/images/post-2026-12-25-a.jpg",
-      "imageAlt": "Instagram image description: graphic of sweater, box, carton, magazine, poster and text."
+      "id": "mbl-3-0",
+      "title": "MBL 3.0",
+      "category": "Minds Beyond Limits",
+      "date": "27 November 2025",
+      "location": "CAC Primary School, Irarè, Oye-Ekiti",
+      "summary": "",
+      "image": "/images/event.png",
+      "imageAlt": "FutureMend Initiative outreach event photograph."
     },
     {
-      "id": "event-placeholder-2",
-      "title": "[TO BE CONFIRMED]",
-      "date": "[TO BE CONFIRMED]",
-      "location": "[TO BE CONFIRMED]",
-      "summary": "[TO BE CONFIRMED]",
-      "image": "/images/post-2026-10-11.jpg",
-      "imageAlt": "Instagram image description: one or more people, costume, card, poster, banner and magazine."
+      "id": "mbl-4-0",
+      "title": "MBL 4.0",
+      "category": "Minds Beyond Limits",
+      "date": "27 February 2026",
+      "location": "Muslim Nursery and Primary School SY8, Oye-Ekiti",
+      "summary": "",
+      "image": "/images/student.png",
+      "imageAlt": "Students at a FutureMend Initiative outreach."
     }
   ],
-  "verifiedInstagramActivity": [
-    {
-      "date": "2026-12-25",
-      "description": "Festive graphic featuring a sweater, box, carton, magazine, poster and text.",
-      "postUrl": "https://www.instagram.com/p/DhZ2rketpu0/"
-    },
-    {
-      "date": "2026-12-25",
-      "description": "Festive graphic featuring a toy, snowman, card, tablet, poster, hamper, magazine and text.",
-      "postUrl": "https://www.instagram.com/p/DhYsE4ANz3L/"
-    },
-    {
-      "date": "2026-12-16",
-      "description": "People smiling with a poster, card, magazine and text.",
-      "postUrl": "https://www.instagram.com/p/DhBJiI4tLg_/"
-    },
-    {
-      "date": "2026-12-01",
-      "description": "Graphic featuring a Christmas tree, poster, tinsel, calendar and text.",
-      "postUrl": "https://www.instagram.com/p/DgZ-CBTNbf9/"
-    },
-    {
-      "date": "2026-11-19",
-      "description": "People and text.",
-      "postUrl": "https://www.instagram.com/p/Df7JJkWNW1D/"
-    },
-    {
-      "date": "2026-11-15",
-      "description": "Graphic featuring a poster, costume, magazine and text.",
-      "postUrl": "https://www.instagram.com/p/DfxeURnt7NA/"
-    },
-    {
-      "date": "2026-11-03",
-      "description": "Text graphic.",
-      "postUrl": "https://www.instagram.com/p/DfTujA8Nh8_/"
-    },
-    {
-      "date": "2026-11-01",
-      "description": "Graphic featuring a calendar, poster, outdoors and text.",
-      "postUrl": "https://www.instagram.com/p/DfNb_G-NmHP/"
-    },
-    {
-      "date": "2026-10-25",
-      "description": "Text graphic.",
-      "postUrl": "https://www.instagram.com/p/De7WNI9Nt57/"
-    },
-    {
-      "date": "2026-10-11",
-      "description": "People, costume, card, poster, banner and magazine.",
-      "postUrl": "https://www.instagram.com/p/DeWZo9wNpZu/"
-    },
-    {
-      "date": "2026-10-03",
-      "description": "Reel featuring people and a microphone.",
-      "postUrl": "https://www.instagram.com/reel/DeCr0agtQc3/"
-    },
-    {
-      "date": "2026-09-30",
-      "description": "Photograph.",
-      "postUrl": "https://www.instagram.com/p/Dd8KcSxNxdb/"
-    }
+  "milestones": [
+    "Launched the Minds Beyond Limits campaign",
+    "Built a volunteer community",
+    "Instagram collaborations with Brymo, with some posts passing 22,000 views",
+    "Introduced the Symbol of Hope Cap",
+    "Developed an official souvenir book (launching soon)",
+    "Created safe spaces where students can talk openly",
+    "Listened to students in emotional distress and encouraged them to seek support"
   ]
 }

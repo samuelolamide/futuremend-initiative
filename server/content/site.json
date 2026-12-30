@@ -2,39 +2,58 @@
   "name": "FutureMend Initiative",
   "shortName": "FutureMend",
   "handle": "@futuremend_initiative",
-  "tagline": "Empowering young minds with purpose, values, and clarity to mend today and build a better future.",
-  "mission": "FutureMend Initiative empowers young minds with purpose, values, and clarity to mend today and build a better future.",
-  "missionSource": "Verified from the official Instagram bio (@futuremend_initiative)",
-  "vision": "[TO BE CONFIRMED]",
-  "story": "[TO BE CONFIRMED]",
-  "founder": "[TO BE CONFIRMED]",
-  "location": "[TO BE CONFIRMED]",
-  "email": "[TO BE CONFIRMED]",
-  "phone": "[TO BE CONFIRMED]",
+  "tagline": "Raising Minds. Restoring Hope. Mending Futures.",
+  "heroLine": "Where you begin should never determine how far you can go.",
+  "signOff": "We Are The Invincibles ♾️",
+  "intro": "A youth-driven foundation helping young people choose purpose over shortcuts.",
+  "whoWeAre": "FutureMend Initiative promotes education, mentorship, humanitarian service and community development. We believe no child's environment should limit their dreams.",
+  "mission": "To empower young people through education, mentorship, advocacy, humanitarian service and purposeful engagement, so they can make responsible choices and contribute positively to society.",
+  "vision": "A society where every young mind believes in their potential, chooses purpose over shortcuts and rises beyond limitations to live with impact, integrity and hope.",
+  "email": "futuremendinitiative@gmail.com",
+  "phone": "",
+  "location": "",
   "social": [
     {
       "platform": "Instagram",
       "handle": "@futuremend_initiative",
-      "url": "https://www.instagram.com/futuremend_initiative/"
-    },
-    {
-      "platform": "TikTok",
-      "handle": "@futuremendinitiative",
-      "url": "https://www.tiktok.com/@futuremendinitiative"
+      "url": "https://instagram.com/futuremend_initiative"
     }
   ],
-  "secondBioLink": "[TO BE CONFIRMED]",
-  "instagramHighlights": [
-    "Our Vision",
-    "Meet D' Founder",
-    "HNY 2026",
-    "2026 Openining",
-    "Success 11",
-    "Success 10",
-    "Success 9",
-    "Success 8",
-    "Success 7",
-    "Success 6"
+  "stats": [
+    { "value": "300+", "label": "students reached" },
+    { "value": "2", "label": "states (Ekiti and Osun)" },
+    { "value": "2,000+", "label": "Instagram followers" }
   ],
-  "contentNote": "Details marked [TO BE CONFIRMED] have not yet been provided. To update this site, edit the JSON files in server/content/."
+  "focusAreas": [
+    {
+      "title": "Education",
+      "description": "School outreaches and learning sessions",
+      "icon": "book"
+    },
+    {
+      "title": "Mentorship",
+      "description": "Guidance for life choices",
+      "icon": "compass"
+    },
+    {
+      "title": "Humanitarian service",
+      "description": "Showing up for communities",
+      "icon": "heart"
+    },
+    {
+      "title": "Positive influence",
+      "description": "Integrity over shortcuts",
+      "icon": "spark"
+    }
+  ],
+  "milestones": [
+    "Launched the Minds Beyond Limits campaign",
+    "Built a volunteer community",
+    "Instagram collaborations with Brymo, with some posts passing 22,000 views",
+    "Introduced the Symbol of Hope Cap",
+    "Developed an official souvenir book (launching soon)",
+    "Created safe spaces where students can talk openly",
+    "Listened to students in emotional distress and encouraged them to seek support"
+  ],
+  "contentNote": "To update this site, edit the JSON files in server/content/."
 }

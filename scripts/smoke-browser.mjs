@@ -35,7 +35,25 @@ try {
         () => document.documentElement.scrollWidth - window.innerWidth
       );
       assert.ok(overflow <= 1, `Horizontal overflow of ${overflow}px on ${viewport.name} ${route}`);
-      results.push(`${viewport.name} ${route}: h1="${h1.trim().slice(0, 45)}", overflow=${overflow}px`);
+      const broken = await page.evaluate(async () => {
+        const imgs = Array.from(document.querySelectorAll('img'));
+        imgs.forEach((img) => { img.loading = 'eager'; });
+        await Promise.all(
+          imgs.map((img) =>
+            img.complete
+              ? null
+              : new Promise((resolve) => {
+                  img.addEventListener('load', resolve, { once: true });
+                  img.addEventListener('error', resolve, { once: true });
+                })
+          )
+        );
+        return imgs.filter((img) => !img.naturalWidth).map((img) => img.getAttribute('src'));
+      });
+      assert.deepEqual(broken, [], `Broken images on ${viewport.name} ${route}: ${broken.join(', ')}`);
+      const bodyText = await page.locator('body').textContent();
+      assert.ok(!bodyText.includes('[TO BE CONFIRMED]'), `Placeholder text visible on ${viewport.name} ${route}`);
+      results.push(`${viewport.name} ${route}: h1="${h1.trim().slice(0, 45)}", overflow=${overflow}px, images OK`);
     }
 
     if (viewport.name === 'desktop') {
@@ -54,14 +72,18 @@ try {
     // Gallery lightbox on both viewports
     await page.goto(`${base}/gallery`, { waitUntil: 'networkidle' });
     const count = await page.locator('.gallery__item').count();
-    assert.equal(count, 12, 'Expected 12 gallery photos');
-    await page.locator('.gallery__item').first().click();
-    assert.equal(await page.locator('[role="dialog"]').isVisible(), true, 'Lightbox did not open');
-    await page.keyboard.press('ArrowRight');
-    assert.match(await page.locator('.lightbox__bar .gallery__date').textContent(), /2 of 12/);
-    await page.keyboard.press('Escape');
-    assert.equal(await page.locator('[role="dialog"]').count(), 0, 'Lightbox did not close');
-    results.push(`${viewport.name} gallery: 12 photos, lightbox arrows + Escape OK`);
+    if (count === 0) {
+      assert.equal(await page.getByText('Photos coming soon').isVisible(), true, 'Gallery empty state missing');
+      results.push(`${viewport.name} gallery: empty placeholder state OK`);
+    } else {
+      await page.locator('.gallery__item').first().click();
+      assert.equal(await page.locator('[role="dialog"]').isVisible(), true, 'Lightbox did not open');
+      await page.keyboard.press('ArrowRight');
+      assert.match(await page.locator('.lightbox__bar .gallery__date').textContent(), /2 of /);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('[role="dialog"]').count(), 0, 'Lightbox did not close');
+      results.push(`${viewport.name} gallery: ${count} photos, lightbox arrows + Escape OK`);
+    }
 
     // Contact form on both viewports
     await page.goto(`${base}/get-involved`, { waitUntil: 'networkidle' });
@@ -71,6 +93,7 @@ try {
     await page.fill('#name', 'Browser Test');
     await page.fill('#email', 'browser@example.com');
     await page.fill('#message', 'Hello from the browser smoke test, I would like to volunteer.');
+    await page.selectOption('#interest', 'contact');
     await page.locator('button[type="submit"]').click();
     await page.locator('.status--success').waitFor({ timeout: 5000 });
     results.push(`${viewport.name} form: validation + successful POST OK`);

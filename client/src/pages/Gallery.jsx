@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
 import PageHeader from '../components/PageHeader';
-import Placeholder from '../components/Placeholder';
 import Lightbox from '../components/Lightbox';
 import { useContent } from '../lib/content';
 
@@ -36,23 +35,31 @@ export default function Gallery() {
             <p className="lead">{gallery.note}</p>
           </div>
 
-          <div className="gallery">
-            {photos.map((photo, index) => (
-              <button
-                key={photo.id}
-                type="button"
-                className="gallery__item"
-                onClick={() => setActive(index)}
-                aria-label={`Open photo ${index + 1} of ${photos.length}, dated ${photo.date}. Caption: to be confirmed.`}
-              >
-                <img src={photo.src} alt={photo.alt} loading="lazy" />
-                <div className="gallery__info">
-                  <span className="gallery__date">{photo.date} · {photo.type}</span>
-                  {photo.caption === '[TO BE CONFIRMED]' ? <Placeholder /> : <span>{photo.caption}</span>}
-                </div>
-              </button>
-            ))}
-          </div>
+          {photos.length === 0 ? (
+            <div className="card card--plain card--accent" style={{ maxWidth: '48ch' }}>
+              <div className="card__meta">Gallery</div>
+              <h3>Photos coming soon</h3>
+              <p>Official photographs will appear here once added.</p>
+            </div>
+          ) : (
+            <div className="gallery">
+              {photos.map((photo, index) => (
+                <button
+                  key={photo.id}
+                  type="button"
+                  className="gallery__item"
+                  onClick={() => setActive(index)}
+                  aria-label={`Open photo ${index + 1} of ${photos.length}${photo.caption ? `: ${photo.caption}` : ''}`}
+                >
+                  <img src={photo.src} alt={photo.alt} loading="lazy" />
+                  <div className="gallery__info">
+                    <span className="gallery__date">{photo.category || 'Photo'}</span>
+                    {photo.caption && <span>{photo.caption}</span>}
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
 
           <p className="note" style={{ marginTop: '1.5rem' }}>
             To add photos and captions, place images in <code>client/public/images/</code> and edit{' '}

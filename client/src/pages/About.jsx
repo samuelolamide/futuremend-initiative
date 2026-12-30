@@ -1,86 +1,85 @@
 import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
-import Placeholder from '../components/Placeholder';
 import { useContent } from '../lib/content';
 
 export default function About() {
   const site = useContent('site');
   const team = useContent('team');
+  const founder = team.founder;
 
   return (
     <>
       <PageHeader
         eyebrow="About Us"
-        title="About FutureMend Initiative"
-        lead="A community initiative empowering young minds with purpose, values, and clarity."
+        title={site.tagline}
+        lead={site.intro}
       />
 
-      <section className="section" aria-labelledby="story-heading">
+      <section className="section" aria-labelledby="who-heading">
         <div className="container grid grid--2" style={{ alignItems: 'start' }}>
           <Reveal>
-            <span className="eyebrow">Our Story</span>
-            <h2 id="story-heading">How FutureMend began</h2>
-            <p className="lead">{site.story}</p>
-            <p className="note">
-              The founding story has not been published in text yet — watch the “Meet D&apos; Founder” highlight on{' '}
-              <a href="https://www.instagram.com/futuremend_initiative/" target="_blank" rel="noopener noreferrer">
-                Instagram ↗
-              </a>
-              .
-            </p>
+            <span className="eyebrow">Who We Are</span>
+            <h2 id="who-heading">Purpose over shortcuts</h2>
+            <p className="lead">{site.whoWeAre}</p>
+            <p className="signoff" style={{ color: 'var(--burgundy)', fontSize: '1.3rem' }}>{site.signOff}</p>
           </Reveal>
-
-          <Reveal className="card card--plain">
-            <img
-              src="/images/post-2026-12-16.jpg"
-              alt="Instagram image description: one or more people smiling, poster, card, magazine and text."
-              style={{ borderRadius: '10px', marginBottom: '1rem' }}
-              loading="lazy"
-            />
-            <div className="card__meta">Founder</div>
-            <h3>{site.founder}</h3>
-            <p className="note">Founder name and bio: <Placeholder />.</p>
+          <Reveal className="card card--plain card--accent">
+            <span className="eyebrow">Our Mission</span>
+            <p style={{ fontSize: '1.05rem' }}>{site.mission}</p>
           </Reveal>
         </div>
       </section>
 
-      <section className="section section--tint" aria-labelledby="mission-vision-heading">
+      <section className="section section--tint" aria-labelledby="vision-heading">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow">Purpose</span>
-            <h2 id="mission-vision-heading">Mission &amp; Vision</h2>
+            <span className="eyebrow">Our Vision</span>
+            <h2 id="vision-heading">Beyond limitations</h2>
+            <p className="lead">{site.vision}</p>
           </Reveal>
-          <div className="grid grid--2">
-            <Reveal className="card card--plain">
-              <div className="card__meta">Mission · Verified</div>
-              <h3>What we do</h3>
-              <p>{site.mission}</p>
-              <p className="note">{site.missionSource}.</p>
-            </Reveal>
-            <Reveal className="card card--plain card--accent">
-              <div className="card__meta">Vision</div>
-              <h3>Where we are going</h3>
-              <p className="lead">{site.vision}</p>
-              <p className="note">The “Our Vision” highlight exists on Instagram; the written vision statement is <Placeholder />.</p>
-            </Reveal>
-          </div>
+          <Reveal className="stats">
+            {site.stats.map((stat) => (
+              <div className="stat" key={stat.label}>
+                <div className="stat__value">{stat.value}</div>
+                <div className="stat__label">{stat.label}</div>
+              </div>
+            ))}
+          </Reveal>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="team-heading">
+      <section className="section" aria-labelledby="founder-heading">
+        <div className="container founder__grid">
+          <Reveal className="person">
+            <img src={founder.image} alt={founder.imageAlt} loading="lazy" />
+          </Reveal>
+          <Reveal>
+            <span className="eyebrow">Founder</span>
+            <h2 id="founder-heading">{founder.name}</h2>
+            <p className="person__role" style={{ textAlign: 'left' }}>{founder.role}</p>
+            <p className="person__titles" style={{ textAlign: 'left' }}>{founder.titles}</p>
+            <p className="lead" style={{ marginTop: '1rem' }}>{founder.shortBio}</p>
+            <p>{founder.readMore}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section section--tint" aria-labelledby="team-heading">
         <div className="container">
           <Reveal className="section-head">
             <span className="eyebrow">People</span>
             <h2 id="team-heading">Our Team</h2>
             <p className="lead">{team.note}</p>
           </Reveal>
-          <Reveal className="card card--plain">
-            <h3>Team members</h3>
-            <p>{team.placeholder}</p>
-            <p className="note">
-              To add team members, edit <code>server/content/team.json</code>. No names or roles have been assumed.
-            </p>
-          </Reveal>
+          <div className="grid grid--2">
+            {team.members.map((member) => (
+              <Reveal key={member.id} className="card card--plain person">
+                <img src={member.image} alt={member.imageAlt} loading="lazy" />
+                {member.name && <h3>{member.name}</h3>}
+                {member.role && <div className="person__role">{member.role}</div>}
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
     </>

@@ -27,11 +27,17 @@ test('health and content endpoints', async () => {
   const site = await request(app).get('/api/content/site');
   assert.equal(site.status, 200);
   assert.equal(site.body.name, 'FutureMend Initiative');
+  assert.equal(site.body.email, 'futuremendinitiative@gmail.com');
+  assert.equal(site.body.tagline, 'Raising Minds. Restoring Hope. Mending Futures.');
+
+  const team = await request(app).get('/api/content/team');
+  assert.equal(team.status, 200);
+  assert.equal(team.body.founder.name, 'Olatunbosun S. Olanrewaju');
 
   const gallery = await request(app).get('/api/content/gallery');
   assert.equal(gallery.status, 200);
-  assert.ok(gallery.body.photos.length > 0);
-  assert.ok(gallery.body.photos.every((p) => p.caption === '[TO BE CONFIRMED]'));
+  assert.ok(Array.isArray(gallery.body.photos));
+  assert.ok(gallery.body.photos.every((p) => typeof p.caption === 'string'));
 
   const missing = await request(app).get('/api/content/unknown');
   assert.equal(missing.status, 404);
@@ -50,6 +56,12 @@ test('valid contact submission succeeds in development mode', async () => {
   } finally {
     console.info = original;
   }
+});
+
+test('Contact us interest option is accepted', async () => {
+  const app = createApp({ env: { NODE_ENV: 'development' }, limiter: noLimit() });
+  const res = await request(app).post('/api/contact').send(validBody({ interest: 'contact' }));
+  assert.equal(res.status, 200);
 });
 
 test('validation rejects invalid fields', async () => {

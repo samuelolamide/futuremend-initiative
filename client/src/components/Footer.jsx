@@ -19,6 +19,7 @@ export default function Footer() {
             <p className="lead" style={{ color: '#dbe5ea', marginTop: '1rem', fontSize: '0.98rem' }}>
               {site.tagline}
             </p>
+            <p className="signoff">{site.signOff}</p>
           </div>
 
           <div>
@@ -35,6 +36,9 @@ export default function Footer() {
           <div>
             <h3>Connect</h3>
             <ul className="site-footer__links">
+              <li>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </li>
               {site.social.map((s) => (
                 <li key={s.platform}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer">
@@ -43,9 +47,6 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <p style={{ marginTop: '0.9rem', fontSize: '0.88rem', color: '#c5d4dc' }}>
-              Email: <span className="placeholder">[TO BE CONFIRMED]</span>
-            </p>
           </div>
         </div>
 

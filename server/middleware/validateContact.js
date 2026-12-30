@@ -1,5 +1,5 @@
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const INTERESTS = new Set(['volunteer', 'partnership', 'general']);
+const INTERESTS = new Set(['volunteer', 'partnership', 'contact', 'general']);
 const MIN_SUBMIT_MS = 2000;
 const MAX_FORM_AGE_MS = 2 * 60 * 60 * 1000;
 

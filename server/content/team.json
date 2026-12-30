@@ -1,5 +1,34 @@
 {
-  "note": "The Instagram story highlight 'Meet D' Founder' exists; full team names, roles and bios are not publicly available and have not been supplied.",
-  "members": [],
-  "placeholder": "[TO BE CONFIRMED]"
+  "founder": {
+    "name": "Olatunbosun S. Olanrewaju",
+    "role": "Founder & Convener",
+    "titles": "Youth Development Advocate | Linguist | Creative Communicator",
+    "shortBio": "A Nigerian advocate with a background in Linguistics, design, digital media and public relations, who founded FutureMend so that background never limits possibility.",
+    "readMore": "His approach uses communication, collaboration and youth mobilisation for social development. He believes meaningful change starts not with enormous resources but with sincere commitment, one person and one community at a time.",
+    "image": "/images/founder.png",
+    "imageAlt": "Portrait of Olatunbosun S. Olanrewaju, Founder & Convener of FutureMend Initiative."
+  },
+  "note": "The people helping FutureMend Initiative raise minds and restore hope.",
+  "members": [
+    {
+      "id": "team-1",
+      "image": "/images/team-1.png",
+      "imageAlt": "FutureMend Initiative team member."
+    },
+    {
+      "id": "team-2",
+      "image": "/images/team-2.png",
+      "imageAlt": "FutureMend Initiative team member."
+    },
+    {
+      "id": "team-3",
+      "image": "/images/team-3.png",
+      "imageAlt": "FutureMend Initiative team member."
+    },
+    {
+      "id": "team-4",
+      "image": "/images/team-4.png",
+      "imageAlt": "FutureMend Initiative team member."
+    }
+  ]
 }

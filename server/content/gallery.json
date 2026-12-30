@@ -1,113 +1,124 @@
 {
-  "note": "Images are from the public Instagram feed of @futuremend_initiative. Official captions are not publicly accessible without login, so each caption is marked [TO BE CONFIRMED]. The 'alt' field contains Instagram's own factual image description for accessibility.",
+  "note": "Add captions and more specific alt descriptions here as they become available.",
   "photos": [
     {
-      "id": "ig-2026-12-25-a",
-      "src": "/images/post-2026-12-25-a.jpg",
-      "alt": "Instagram image description: a graphic of sweater, box, carton, magazine, poster and text.",
-      "caption": "[TO BE CONFIRMED]",
-      "date": "2026-12-25",
-      "type": "Post",
-      "postUrl": "https://www.instagram.com/p/DhZ2rketpu0/"
+      "id": "photo-01",
+      "src": "/images/event.png",
+      "alt": "FutureMend Initiative event photograph.",
+      "caption": "",
+      "category": "Event"
     },
     {
-      "id": "ig-2026-12-25-b",
-      "src": "/images/post-2026-12-25-b.jpg",
-      "alt": "Instagram image description: a graphic of toy, snowman, card, tablet, poster, hamper, magazine and text.",
-      "caption": "[TO BE CONFIRMED]",
-      "date": "2026-12-25",
-      "type": "Post",
-      "postUrl": "https://www.instagram.com/p/DhYsE4ANz3L/"
+      "id": "photo-02",
+      "src": "/images/student.png",
+      "alt": "Students at a FutureMend Initiative outreach.",
+      "caption": "",
+      "category": "Students"
     },
     {
-      "id": "ig-2026-12-16",
-      "src": "/images/post-2026-12-16.jpg",
-      "alt": "Instagram image description: one or more people smiling, poster, card, magazine and text.",
-      "caption": "[TO BE CONFIRMED]",
-      "date": "2026-12-16",
-      "type": "Post",
-      "postUrl": "https://www.instagram.com/p/DhBJiI4tLg_/"
+      "id": "photo-03",
+      "src": "/images/gallery-02.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
     },
     {
-      "id": "ig-2026-12-01",
-      "src": "/images/post-2026-12-01.jpg",
-      "alt": "Instagram image description: a graphic of christmas tree, poster, tinsel, magazine, calendar and text.",
-      "caption": "[TO BE CONFIRMED]",
-      "date": "2026-12-01",
-      "type": "Post",
-      "postUrl": "https://www.instagram.com/p/DgZ-CBTNbf9/"
+      "id": "photo-04",
+      "src": "/images/gallery-03.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
     },
     {
-      "id": "ig-2026-11-19",
-      "src": "/images/post-2026-11-19.jpg",
-      "alt": "Instagram image description: one or more people and text.",
-      "caption": "[TO BE CONFIRMED]",
-      "date": "2026-11-19",
-      "type": "Post",
-      "postUrl": "https://www.instagram.com/p/Df7JJkWNW1D/"
+      "id": "photo-05",
+      "src": "/images/gallery-04.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
     },
     {
-      "id": "ig-2026-11-15",
-      "src": "/images/post-2026-11-15.jpg",
-      "alt": "Instagram image description: a graphic of poster, costume, magazine and text.",
-      "caption": "[TO BE CONFIRMED]",
-      "date": "2026-11-15",
-      "type": "Post",
-      "postUrl": "https://www.instagram.com/p/DfxeURnt7NA/"
+      "id": "photo-06",
+      "src": "/images/gallery-05.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
     },
     {
-      "id": "ig-2026-11-03",
-      "src": "/images/post-2026-11-03.jpg",
-      "alt": "Instagram image description: an image of text.",
-      "caption": "[TO BE CONFIRMED]",
-      "date": "2026-11-03",
-      "type": "Post",
-      "postUrl": "https://www.instagram.com/p/DfTujA8Nh8_/"
+      "id": "photo-07",
+      "src": "/images/gallery-06.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
     },
     {
-      "id": "ig-2026-11-01",
-      "src": "/images/post-2026-11-01.jpg",
-      "alt": "Instagram image description: a cartoon of calendar, poster, outdoors and text.",
-      "caption": "[TO BE CONFIRMED]",
-      "date": "2026-11-01",
-      "type": "Post",
-      "postUrl": "https://www.instagram.com/p/DfNb_G-NmHP/"
+      "id": "photo-08",
+      "src": "/images/gallery-07.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
     },
     {
-      "id": "ig-2026-10-25",
-      "src": "/images/post-2026-10-25.jpg",
-      "alt": "Instagram image description: an image of text.",
-      "caption": "[TO BE CONFIRMED]",
-      "date": "2026-10-25",
-      "type": "Post",
-      "postUrl": "https://www.instagram.com/p/De7WNI9Nt57/"
+      "id": "photo-09",
+      "src": "/images/gallery-08.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
     },
     {
-      "id": "ig-2026-10-11",
-      "src": "/images/post-2026-10-11.jpg",
-      "alt": "Instagram image description: one or more people, costume, card, poster, banner and magazine.",
-      "caption": "[TO BE CONFIRMED]",
-      "date": "2026-10-11",
-      "type": "Post",
-      "postUrl": "https://www.instagram.com/p/DeWZo9wNpZu/"
+      "id": "photo-10",
+      "src": "/images/gallery-09.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
     },
     {
-      "id": "ig-2026-10-03",
-      "src": "/images/post-2026-10-03-reel.jpg",
-      "alt": "Instagram image description: video of one or more people and microphone.",
-      "caption": "[TO BE CONFIRMED]",
-      "date": "2026-10-03",
-      "type": "Reel",
-      "postUrl": "https://www.instagram.com/reel/DeCr0agtQc3/"
+      "id": "photo-11",
+      "src": "/images/gallery-10.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
     },
     {
-      "id": "ig-2026-09-30",
-      "src": "/images/post-2026-09-30.jpg",
-      "alt": "Instagram photograph from FutureMend Initiative on September 30, 2026.",
-      "caption": "[TO BE CONFIRMED]",
-      "date": "2026-09-30",
-      "type": "Post",
-      "postUrl": "https://www.instagram.com/p/Dd8KcSxNxdb/"
+      "id": "photo-12",
+      "src": "/images/gallery-11.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
+    },
+    {
+      "id": "photo-13",
+      "src": "/images/gallery-12.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
+    },
+    {
+      "id": "photo-14",
+      "src": "/images/gallery-13.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
+    },
+    {
+      "id": "photo-15",
+      "src": "/images/gallery-14.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
+    },
+    {
+      "id": "photo-16",
+      "src": "/images/gallery-15.png",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
+    },
+    {
+      "id": "photo-17",
+      "src": "/images/gallery-16.jpeg",
+      "alt": "FutureMend Initiative photograph.",
+      "caption": "",
+      "category": "Community"
     }
   ]
 }

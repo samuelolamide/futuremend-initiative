@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
-import Placeholder from '../components/Placeholder';
 import { submitContact } from '../lib/api';
 import { useContent } from '../lib/content';
 
@@ -156,9 +155,9 @@ export default function GetInvolved() {
               <div className="field">
                 <label htmlFor="interest">I am interested in *</label>
                 <select id="interest" name="interest" value={form.interest} onChange={onChange}>
-                  <option value="volunteer">Volunteering</option>
-                  <option value="partnership">Partnership</option>
-                  <option value="general">General enquiry</option>
+                  <option value="volunteer">Volunteer</option>
+                  <option value="partnership">Partner with us</option>
+                  <option value="contact">Contact us</option>
                 </select>
               </div>
 
@@ -225,9 +224,8 @@ export default function GetInvolved() {
                 ))}
               </ul>
               <p className="note" style={{ marginTop: '0.85rem' }}>
-                Email: <Placeholder /> · Phone: <Placeholder /> · Location: <Placeholder />
+                <a href={`mailto:${site.email}`}>{site.email}</a>
               </p>
-              <p className="note">Second link in Instagram bio: <Placeholder />.</p>
             </div>
           </Reveal>
         </div>

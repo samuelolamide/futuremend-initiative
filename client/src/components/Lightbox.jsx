@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import Placeholder from './Placeholder';
 
 export default function Lightbox({ photo, index, total, onClose, onPrev, onNext }) {
   const closeRef = useRef(null);
@@ -33,11 +32,9 @@ export default function Lightbox({ photo, index, total, onClose, onPrev, onNext 
         <div className="lightbox__bar">
           <div>
             <div className="gallery__date">
-              {photo.date} · {photo.type} · {index + 1} of {total}
+              {photo.category || 'Photo'} · {index + 1} of {total}
             </div>
-            <p style={{ margin: '0.35rem 0 0' }}>
-              {photo.caption === '[TO BE CONFIRMED]' ? <Placeholder /> : photo.caption}
-            </p>
+            {photo.caption && <p style={{ margin: '0.35rem 0 0' }}>{photo.caption}</p>}
           </div>
           <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
             <button type="button" className="btn btn--outline" onClick={onPrev} aria-label="Previous photo">
