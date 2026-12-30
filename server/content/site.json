@@ -1,0 +1,40 @@
+{
+  "name": "FutureMend Initiative",
+  "shortName": "FutureMend",
+  "handle": "@futuremend_initiative",
+  "tagline": "Empowering young minds with purpose, values, and clarity to mend today and build a better future.",
+  "mission": "FutureMend Initiative empowers young minds with purpose, values, and clarity to mend today and build a better future.",
+  "missionSource": "Verified from the official Instagram bio (@futuremend_initiative)",
+  "vision": "[TO BE CONFIRMED]",
+  "story": "[TO BE CONFIRMED]",
+  "founder": "[TO BE CONFIRMED]",
+  "location": "[TO BE CONFIRMED]",
+  "email": "[TO BE CONFIRMED]",
+  "phone": "[TO BE CONFIRMED]",
+  "social": [
+    {
+      "platform": "Instagram",
+      "handle": "@futuremend_initiative",
+      "url": "https://www.instagram.com/futuremend_initiative/"
+    },
+    {
+      "platform": "TikTok",
+      "handle": "@futuremendinitiative",
+      "url": "https://www.tiktok.com/@futuremendinitiative"
+    }
+  ],
+  "secondBioLink": "[TO BE CONFIRMED]",
+  "instagramHighlights": [
+    "Our Vision",
+    "Meet D' Founder",
+    "HNY 2026",
+    "2026 Openining",
+    "Success 11",
+    "Success 10",
+    "Success 9",
+    "Success 8",
+    "Success 7",
+    "Success 6"
+  ],
+  "contentNote": "Details marked [TO BE CONFIRMED] have not yet been provided. To update this site, edit the JSON files in server/content/."
+}
