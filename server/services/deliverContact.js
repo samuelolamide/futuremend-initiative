@@ -15,14 +15,25 @@ export async function verifyTurnstile(token, secret, fetchImpl = fetch) {
   return data.success === true;
 }
 
+export function smtpOptions(env = process.env) {
+  const port = Number(env.SMTP_PORT || 587);
+  // Port 465 uses implicit TLS; SMTP_SECURE lets you override that explicitly.
+  const secure =
+    env.SMTP_SECURE === undefined || env.SMTP_SECURE === ''
+      ? port === 465
+      : /^(1|true|yes)$/i.test(String(env.SMTP_SECURE).trim());
+
+  return {
+    host: env.SMTP_HOST,
+    port,
+    secure,
+    auth: env.SMTP_USER ? { user: env.SMTP_USER, pass: env.SMTP_PASS } : undefined,
+  };
+}
+
 export async function deliverContact(value, env = process.env) {
   if (env.SMTP_HOST) {
-    const transport = nodemailer.createTransport({
-      host: env.SMTP_HOST,
-      port: Number(env.SMTP_PORT || 587),
-      secure: Number(env.SMTP_PORT || 587) === 465,
-      auth: env.SMTP_USER ? { user: env.SMTP_USER, pass: env.SMTP_PASS } : undefined,
-    });
+    const transport = nodemailer.createTransport(smtpOptions(env));
 
     await transport.sendMail({
       from: env.SMTP_FROM || env.SMTP_USER || 'no-reply@localhost',

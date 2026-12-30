@@ -56,10 +56,24 @@ Copy `.env.example` to `.env` and fill in real values. `.env` is gitignored — 
 |---|---|
 | `PORT` | Express port (default `3001`) |
 | `CONTACT_EMAIL` | Destination for contact form submissions (use `futuremendinitiative@gmail.com` or another inbox) |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | SMTP transport (e.g. Resend, Postmark, Gmail) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | SMTP transport (e.g. Resend, Postmark, Gmail). `SMTP_SECURE` defaults to `true` on port 465, `false` otherwise. |
 | `TURNSTILE_SECRET_KEY` | Enables Cloudflare Turnstile verification on the API |
 | `VITE_TURNSTILE_SITE_KEY` | Enables the Turnstile widget in the React form (must be set alongside the secret) |
 | `TRUST_PROXY` | Set to `1` when deployed behind a reverse proxy so rate limiting uses the real client IP |
+
+**Gmail App Password setup:** Turn on 2-Step Verification in your Google Account, then go to Google Account → Security → 2-Step Verification → App passwords and create a 16-character password for Mail. Use it as `SMTP_PASS` (never your normal Google password). Example settings:
+
+```
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=youraddress@gmail.com
+SMTP_PASS=your16characterapppassword
+SMTP_FROM=youraddress@gmail.com
+CONTACT_EMAIL=youraddress@gmail.com
+```
+
+Test with your own address as `CONTACT_EMAIL` first, then change it to `futuremendinitiative@gmail.com` once approved. Never commit `.env`, share the app password, or paste it into screenshots/chat. `.env` is gitignored; only `.env.example` is tracked.
 
 **Development fallback:** If `SMTP_HOST` is not set and `NODE_ENV` is not `production`, submissions are logged to the server console (`[contact:dev-log]`) and the API returns `200 { ok: true, deliveryMode: "development-log" }`. In production, missing SMTP configuration returns `503` with a clear message.
 
