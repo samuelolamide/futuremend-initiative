@@ -33,6 +33,12 @@ export function smtpOptions(env = process.env) {
 
 export async function deliverContact(value, env = process.env) {
   if (env.SMTP_HOST) {
+    if (env.SMTP_USER && !env.SMTP_PASS) {
+      const err = new Error('SMTP_PASS is not set. Add your Gmail App Password to .env.');
+      err.code = 'DELIVERY_NOT_CONFIGURED';
+      throw err;
+    }
+
     const transport = nodemailer.createTransport(smtpOptions(env));
 
     await transport.sendMail({

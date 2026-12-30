@@ -120,3 +120,20 @@ test('production without SMTP returns a clear configuration error', async () => 
   assert.equal(res.status, 503);
   assert.match(res.body.error, /SMTP/);
 });
+
+test('missing SMTP_PASS returns a clear configuration error', async () => {
+  const app = createApp({
+    env: {
+      NODE_ENV: 'production',
+      SMTP_HOST: 'smtp.gmail.com',
+      SMTP_PORT: '465',
+      SMTP_SECURE: 'true',
+      SMTP_USER: 'sender@gmail.com',
+      CONTACT_EMAIL: 'recipient@gmail.com',
+    },
+    limiter: noLimit(),
+  });
+  const res = await request(app).post('/api/contact').send(validBody());
+  assert.equal(res.status, 503);
+  assert.match(res.body.error, /SMTP_PASS/);
+});
