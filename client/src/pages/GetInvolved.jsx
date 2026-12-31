@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import PageHeader from '../components/PageHeader';
-import Reveal from '../components/Reveal';
+import PageHero from '../components/PageHero';
+import MotionReveal from '../components/MotionReveal';
 import { submitContact } from '../lib/api';
 import { useContent } from '../lib/content';
 
@@ -44,6 +44,27 @@ function Turnstile({ onToken }) {
 }
 
 const initial = { name: '', email: '', interest: 'volunteer', message: '', website: '' };
+
+function InvolvedVisual() {
+  return (
+    <div className="phero-visual phero-visual--involved">
+      <div className="phero-visual__glow" aria-hidden="true" />
+      <div className="phero-involved__frame">
+        <img src="/images/gallery-06.png" alt="FutureMend Initiative community outreach" className="phero-involved__img" loading="eager" fetchPriority="high" />
+      </div>
+      <div className="phero-float phero-float--involved" aria-label="Volunteer and partner with FutureMend">
+        <div className="phero-float__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12 20.5s-7-4.35-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5c0 5.15-7 10-7 10Z" stroke="currentColor" strokeWidth="1.7"/></svg>
+        </div>
+        <div>
+          <p className="phero-float__value">Get Involved</p>
+          <p className="phero-float__label">Volunteer · Partner · Say hello</p>
+        </div>
+      </div>
+      <span className="phero-dot phero-dot--a" aria-hidden="true" />
+    </div>
+  );
+}
 
 export default function GetInvolved() {
   const site = useContent('site');
@@ -108,15 +129,21 @@ export default function GetInvolved() {
 
   return (
     <>
-      <PageHeader
+      <PageHero
+        id="get-involved"
         eyebrow="Get Involved"
-        title="Volunteer & Partner With Us"
+        title="Volunteer &amp;"
+        titleAccent="Partner With Us"
         lead="Whether you want to give your time, collaborate on a programme, or simply say hello, we would love to hear from you."
+        buttonLabel="Send a Message"
+        buttonHref="#contact-form"
+        onButtonClick={(e) => { e.preventDefault(); document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' }); }}
+        visual={<InvolvedVisual />}
       />
 
-      <section className="section" aria-labelledby="form-heading">
+      <section className="section" id="contact-form" aria-labelledby="form-heading">
         <div className="container grid grid--2" style={{ alignItems: 'start' }}>
-          <Reveal>
+          <MotionReveal>
             <span className="eyebrow">Send a Message</span>
             <h2 id="form-heading">Get in touch</h2>
             <form className="form" onSubmit={onSubmit} noValidate>
@@ -194,9 +221,9 @@ export default function GetInvolved() {
                 </button>
               </div>
             </form>
-          </Reveal>
+          </MotionReveal>
 
-          <Reveal className="grid" style={{ gap: '1.25rem' }}>
+          <MotionReveal className="grid" style={{ gap: '1.25rem' }}>
             <div className="card card--plain card--accent">
               <div className="card__meta">Volunteer</div>
               <h3>Give your time</h3>
@@ -215,6 +242,9 @@ export default function GetInvolved() {
               <div className="card__meta">Contact Details</div>
               <h3>Find us online</h3>
               <ul className="site-footer__links" style={{ color: 'var(--ink)' }}>
+                <li>
+                  Founder: <a href="tel:+2348165022507">+234 816 502 2507</a>
+                </li>
                 {site.social.map((s) => (
                   <li key={s.platform}>
                     <a href={s.url} target="_blank" rel="noopener noreferrer">
@@ -227,7 +257,7 @@ export default function GetInvolved() {
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </p>
             </div>
-          </Reveal>
+          </MotionReveal>
         </div>
       </section>
     </>

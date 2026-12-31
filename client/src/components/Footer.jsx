@@ -39,6 +39,9 @@ export default function Footer() {
               <li>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
+              <li>
+                <a href="tel:+2348165022507">Founder: +234 816 502 2507</a>
+              </li>
               {site.social.map((s) => (
                 <li key={s.platform}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer">
@@ -52,8 +55,13 @@ export default function Footer() {
 
         <div className="site-footer__bottom">
           <span>© {new Date().getFullYear()} {site.name}</span>
-          <span>{site.contentNote}</span>
         </div>
+        <p className="site-footer__credit">
+          Website by{' '}
+          <a href="https://samuelolamide.vercel.app/" target="_blank" rel="noopener nofollow">
+            Samuel Olamide
+          </a>
+        </p>
       </div>
     </footer>
   );

@@ -110,6 +110,7 @@ Official images live in `client/public/images/`:
 | `team-1.png` – `team-4.png` | Team member photographs (from `Team.png`, `team2.png`, `team3.png`, `team4.png`) |
 | `event.png`, `student.png` | Campaign and outreach photographs (from `event.png`, `student.png`) |
 | `gallery-02.png` – `gallery-16.jpeg` | Gallery photographs (from `image1.png`, `image2.png`, `image3.png`, `image5.png`, `st.png` – `st9.png`, and the WhatsApp photo) |
+| `hero-pattern.svg` | Original decorative dot/diamond pattern used on the shared page hero background |
 
 To add or replace photos:
 
@@ -121,7 +122,6 @@ To add or replace photos:
 
 Optional details can be added whenever they are ready:
 
-- Photo captions and more specific alt descriptions for the gallery images
 - Names and roles of the four team members shown in `team.json`
 - Official logo and brand guide
 - Phone number and physical location
@@ -182,7 +182,7 @@ Colours were originally sampled from the `@futuremend_initiative` profile image 
 
 ### External assets and licences
 
-All photographs on the site are official FutureMend Initiative images stored locally in `client/public/images/`; no stock photography is used. The only external resources are two fonts loaded from Google Fonts (`client/index.html`), both free for commercial use under the **SIL Open Font License 1.1**:
+All photographs on the site are official FutureMend Initiative images stored locally in `client/public/images/`; no stock photography is used. `hero-pattern.svg` is an original locally created decorative pattern. The only external resources are two fonts loaded from Google Fonts (`client/index.html`), both free for commercial use under the **SIL Open Font License 1.1**:
 
 | Asset | Source | Licence |
 |---|---|---|

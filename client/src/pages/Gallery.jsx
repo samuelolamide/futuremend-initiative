@@ -1,7 +1,26 @@
 import { useCallback, useState } from 'react';
-import PageHeader from '../components/PageHeader';
+import PageHero from '../components/PageHero';
+import MotionReveal from '../components/MotionReveal';
 import Lightbox from '../components/Lightbox';
 import { useContent } from '../lib/content';
+
+function GalleryVisual() {
+  return (
+    <div className="phero-visual phero-visual--gallery">
+      <div className="phero-visual__glow" aria-hidden="true" />
+      <div className="phero-collage__item phero-collage__item--a">
+        <img src="/images/gallery-03.png" alt="FutureMend Initiative community photograph" loading="eager" />
+      </div>
+      <div className="phero-collage__item phero-collage__item--b">
+        <img src="/images/student.png" alt="Students at a FutureMend Initiative outreach" loading="eager" />
+      </div>
+      <div className="phero-collage__item phero-collage__item--c">
+        <img src="/images/gallery-11.png" alt="FutureMend Initiative outreach photograph" loading="eager" />
+      </div>
+      <span className="phero-dot phero-dot--a" aria-hidden="true" />
+    </div>
+  );
+}
 
 export default function Gallery() {
   const gallery = useContent('gallery');
@@ -20,20 +39,23 @@ export default function Gallery() {
 
   return (
     <>
-      <PageHeader
+      <PageHero
+        id="gallery"
         eyebrow="Gallery"
-        title="Moments from the Community"
-        lead="Photographs from the public Instagram feed of @futuremend_initiative."
+        title="Moments from the"
+        titleAccent="Community."
+        lead={gallery.note}
+        buttonLabel="Browse Photos"
+        buttonHref="#gallery-grid"
+        onButtonClick={(e) => { e.preventDefault(); document.getElementById('gallery-grid')?.scrollIntoView({ behavior: 'smooth' }); }}
+        visual={<GalleryVisual />}
       />
 
-      <section className="section" aria-labelledby="gallery-heading">
+      <section className="section" id="gallery-grid" aria-labelledby="gallery-heading">
         <div className="container">
-          <div className="section-head">
-            <h2 id="gallery-heading" className="sr-only" style={{ position: 'absolute', left: '-9999px' }}>
-              Photo gallery
-            </h2>
-            <p className="lead">{gallery.note}</p>
-          </div>
+          <h2 id="gallery-heading" className="sr-only" style={{ position: 'absolute', left: '-9999px' }}>
+            Photo gallery
+          </h2>
 
           {photos.length === 0 ? (
             <div className="card card--plain card--accent" style={{ maxWidth: '48ch' }}>
@@ -44,27 +66,23 @@ export default function Gallery() {
           ) : (
             <div className="gallery">
               {photos.map((photo, index) => (
-                <button
-                  key={photo.id}
-                  type="button"
-                  className="gallery__item"
-                  onClick={() => setActive(index)}
-                  aria-label={`Open photo ${index + 1} of ${photos.length}${photo.caption ? `: ${photo.caption}` : ''}`}
-                >
-                  <img src={photo.src} alt={photo.alt} loading="lazy" />
-                  <div className="gallery__info">
-                    <span className="gallery__date">{photo.category || 'Photo'}</span>
-                    {photo.caption && <span>{photo.caption}</span>}
-                  </div>
-                </button>
+                <MotionReveal key={photo.id} delay={(index % 4) * 0.06} y={24}>
+                  <button
+                    type="button"
+                    className="gallery__item"
+                    onClick={() => setActive(index)}
+                    aria-label={`Open photo ${index + 1} of ${photos.length}${photo.caption ? `: ${photo.caption}` : ''}`}
+                  >
+                    <img src={photo.src} alt={photo.alt} loading="lazy" />
+                    <div className="gallery__info">
+                      <span className="gallery__date">{photo.category || 'Photo'}</span>
+                      {photo.caption && <span>{photo.caption}</span>}
+                    </div>
+                  </button>
+                </MotionReveal>
               ))}
             </div>
           )}
-
-          <p className="note" style={{ marginTop: '1.5rem' }}>
-            To add photos and captions, place images in <code>client/public/images/</code> and edit{' '}
-            <code>server/content/gallery.json</code>.
-          </p>
         </div>
       </section>
 

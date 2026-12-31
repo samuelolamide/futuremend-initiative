@@ -4,7 +4,7 @@
   "handle": "@futuremend_initiative",
   "tagline": "Raising Minds. Restoring Hope. Mending Futures.",
   "heroLine": "Where you begin should never determine how far you can go.",
-  "signOff": "We Are The Invincibles ♾️",
+  "signOff": "We Are The Invincibles",
   "intro": "A youth-driven foundation helping young people choose purpose over shortcuts.",
   "whoWeAre": "FutureMend Initiative promotes education, mentorship, humanitarian service and community development. We believe no child's environment should limit their dreams.",
   "mission": "To empower young people through education, mentorship, advocacy, humanitarian service and purposeful engagement, so they can make responsible choices and contribute positively to society.",
@@ -54,6 +54,5 @@
     "Developed an official souvenir book (launching soon)",
     "Created safe spaces where students can talk openly",
     "Listened to students in emotional distress and encouraged them to seek support"
-  ],
-  "contentNote": "To update this site, edit the JSON files in server/content/."
+  ]
 }
