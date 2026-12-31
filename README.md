@@ -43,10 +43,10 @@ Then open http://localhost:3001 — Express serves `dist/` and the API from the 
 
 ```bash
 npm test             # API validation, spam protection, rate limiting, content endpoints
-npm run test:browser # Real Chrome checks at 1440x900 and 390x844 (requires local Chrome)
+npm run test:browser # Real Chrome checks at 1366x900, 768x1024, and 390x844 (requires local Chrome)
 ```
 
-`test:browser` uses `playwright-core` with your installed Chrome (`CHROME_PATH` overrides the default path). It checks every route for broken images, horizontal overflow, mobile navigation, gallery lightbox keyboard controls, form validation and submission, and console errors.
+`test:browser` uses `playwright-core` with your installed Chrome (`CHROME_PATH` overrides the default path). It checks every route for broken images, horizontal overflow, hero layout and count-up stats, sticky/responsive navigation, gallery lightbox keyboard controls, form validation and submission, and console errors.
 
 ## Environment variables (`.env`)
 
@@ -160,7 +160,7 @@ In the Vercel dashboard (Project → Settings → Environment Variables), set `C
 │   ├── index.html
 │   ├── public/images/   # Official logo, founder, team, event and gallery photos
 │   └── src/
-│       ├── components/  # Navbar, Footer, Reveal, PageHeader, Lightbox, Icon
+│       ├── components/  # Navbar, Footer, Reveal, CountUp, PageHeader, Lightbox, Icon
 │       ├── pages/       # Home, About, Programmes, Gallery, GetInvolved
 │       ├── lib/         # Content loader + contact API client
 │       └── styles/      # Design tokens + global styles
@@ -179,3 +179,14 @@ In the Vercel dashboard (Project → Settings → Environment Variables), set `C
 ## Design notes
 
 Colours were originally sampled from the `@futuremend_initiative` profile image and post graphics: navy `#144161`, warm gold `#E0A230`, soft sand `#EBD3A9`, warm cream `#F7F4ED`, ink `#1E2B33`, muted slate `#5C6B73`, and burgundy `#622928`. All text/background combinations used meet WCAG AA contrast. Animations respect `prefers-reduced-motion`.
+
+### External assets and licences
+
+All photographs on the site are official FutureMend Initiative images stored locally in `client/public/images/`; no stock photography is used. The only external resources are two fonts loaded from Google Fonts (`client/index.html`), both free for commercial use under the **SIL Open Font License 1.1**:
+
+| Asset | Source | Licence |
+|---|---|---|
+| DM Serif Display | https://fonts.google.com/specimen/DM+Serif+Display | SIL Open Font License 1.1 (https://openfontlicense.org/) |
+| DM Sans | https://fonts.google.com/specimen/DM+Sans | SIL Open Font License 1.1 (https://openfontlicense.org/) |
+
+The "Watch Our Story" hero button is intentionally hidden until an official video is available.
